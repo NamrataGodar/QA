@@ -105,7 +105,7 @@ test.describe('Contact testcases', () => {
     });
 
 
-    test.only('Contact Delete Test', async ({ page, request }) => {
+    test('Contact Delete Test', async ({ page, request }) => {
         const Data = {
             firstName: "Namrata",
             lastName: "Godar",
@@ -126,7 +126,7 @@ test.describe('Contact testcases', () => {
         page.reload();
         await contact.viewContact(Data.firstName, Data.lastName);
         const id = await getEntity(accessToken, '/contacts', '200', { request });
-        await contact.contactDelete();
+        await deleteEntity(accessToken, `/contacts/${id}`, { request });
         await validateEntity(accessToken, `/contacts/${id}`, '404', { request });
     });
 });

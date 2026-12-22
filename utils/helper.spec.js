@@ -27,7 +27,7 @@ async function authenticateUser(username, password, { request }) {
 async function getApiBaseUrl() {
     apiUrl = process.env.API_BASE_URL;
     if (!apiUrl) {
-        apiUrl = 'http://thinking-tester-contact-list.herokuapp.com';
+        apiUrl = 'https://thinking-tester-contact-list.herokuapp.com';
     }
     return apiUrl;
 }
@@ -46,8 +46,8 @@ async function createEntity(userData, accessToken, module, { request }) {
     const responseBody = await response.json();
     const statusCode = response.status();
     expect(statusCode).toBe(201);
-    if (responseBody && responseBody.id) {
-        return responseBody.id;
+    if (responseBody && (responseBody._id || responseBody.id)) {
+        return responseBody._id || responseBody.id;
     } else {
         return null;
     }

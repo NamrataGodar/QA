@@ -70,6 +70,14 @@ exports.ContactPage = class ContactPage {
         await this.page.locator(this.editContact).click();
         await this.page.locator(this.firstName).fill(contactData.firstName);
         await this.page.locator(this.lastName).fill(contactData.lastName);
+        await this.page.getByRole('textbox', { name: 'Date of Birth:' }).fill(contactData.dateOfBirth);
+        await this.page.locator(this.email).fill(contactData.email);
+        await this.page.locator(this.phone).fill(contactData.phone);
+        await this.page.getByRole('textbox', { name: 'Street Address 1:' }).fill(contactData.address);
+        await this.page.getByRole('textbox', { name: 'City:' }).fill(contactData.city);
+        await this.page.getByRole('textbox', { name: 'State or Province:' }).fill(contactData.state);
+        await this.page.getByRole('textbox', { name: 'Postal Code:' }).fill(contactData.postal);
+        await this.page.getByRole('textbox', { name: 'Country:' }).fill(contactData.country);
         await this.page.locator(this.Save).click();
         await expect(this.page.getByRole('heading', { name: 'Contact Details' })).toBeVisible();
     }
