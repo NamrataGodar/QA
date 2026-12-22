@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('Contact testcases', () => {
-    test('Contact Add Test', async ({ page, request}) => {
+    test('Contact Add Test', async ({ page, request }) => {
         const contactData = contactTestData.contact;
         const contact = new ContactPage(page);
         await contact.contactAdd(
@@ -54,9 +54,9 @@ test.describe('Contact testcases', () => {
             contactData.country
         );
         const accessToken = await authenticateUser(testData.validUser.username, testData.validUser.password, { request });
-        
-        
-
+        const id = await getEntity(accessToken, '/contacts', '200', { request });
+        await deleteEntity(accessToken, `/contacts/${id}`, { request });
+        await validateEntity(accessToken, `/contacts/${id}`, '404', { request });
     });
 
 
