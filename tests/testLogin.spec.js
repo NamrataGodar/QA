@@ -1,5 +1,5 @@
 import {test} from '@playwright/test';
-import {LoginPage} from '../PageObject/login.po.js';
+import {LoginPage} from '../pageObject/login.po.js';
 const testData = require('../fixtures/loginFixture.json');
 
 test.beforeEach(async ({page}) => {

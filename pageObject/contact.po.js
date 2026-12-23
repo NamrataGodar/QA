@@ -6,7 +6,7 @@ exports.ContactPage = class ContactPage {
         this.addContact = '//button[@id="add-contact"]';
         this.firstName = '#firstName';
         this.lastName = '#lastName';
-        this.dob = '//input[@placeholder="yyyy-MM-dd"]';
+        this.dob = '#birthdate';
         this.email = '//input[@id="email"]';
         this.phone = '//input[@id="phone"]';
         this.address = '//input[@placeholder="Address 1"]';
@@ -27,11 +27,12 @@ exports.ContactPage = class ContactPage {
         this.savedCountry = '//span[@id="country"]';
         this.viewCreatedContact = '//th[contains(text(),"Name")]//following::td[2]';
         this.editContact = '//button[@id="edit-contact"]';
-        this.deleteContact = '//button[@id="delete"]';
+        this.delContact = '#delete';
     }
 
     async contactAdd(firstName, lastName, dateOfBirth, email, phone, address, city, state, postal, country) {
         await this.page.locator(this.addContact).click();
+
         await this.page.locator(this.firstName).fill(firstName);
         await this.page.locator(this.lastName).fill(lastName);
         await this.page.locator(this.dob).fill(dateOfBirth);
@@ -42,10 +43,13 @@ exports.ContactPage = class ContactPage {
         await this.page.locator(this.state).fill(state);
         await this.page.locator(this.postal).fill(postal);
         await this.page.locator(this.country).fill(country);
-        await this.page.locator(this.Save).click();
-        await expect(this.page.getByRole('heading', { name: 'Contact List' })).toBeVisible();
-    }
 
+        await this.page.locator(this.Save).click();
+
+        await expect(
+            this.page.getByRole('heading', { name: 'Contact List' })
+        ).toBeVisible({ timeout: 15000 });
+    }
     async validateContactCreated(firstName, lastName, dateOfBirth, email, phone, address, city, state, postal, country) {
         await expect(this.page.locator(this.savedFirstName)).toHaveText(firstName);
         await expect(this.page.locator(this.savedLastName)).toHaveText(lastName);
@@ -68,15 +72,18 @@ exports.ContactPage = class ContactPage {
 
     async contactEdit(contactData) {
         await this.page.locator(this.editContact).click();
+        // wait for the form to load, otherwise it overwrites what we type
+        await expect(this.page.locator(this.firstName)).toHaveValue(contactData.firstName);
         await this.page.locator(this.firstName).fill(contactData.firstName);
+        await this.page.locator(this.lastName).clear();
         await this.page.locator(this.lastName).fill(contactData.lastName);
-        await this.page.getByRole('textbox', { name: 'Date of Birth:' }).fill(contactData.dateOfBirth);
+        await this.page.getByRole('textbox', { name: 'Date of Birth:' }).fill(contactData.birthdate);
         await this.page.locator(this.email).fill(contactData.email);
         await this.page.locator(this.phone).fill(contactData.phone);
-        await this.page.getByRole('textbox', { name: 'Street Address 1:' }).fill(contactData.address);
+        await this.page.getByRole('textbox', { name: 'Street Address 1:' }).fill(contactData.street1);
         await this.page.getByRole('textbox', { name: 'City:' }).fill(contactData.city);
-        await this.page.getByRole('textbox', { name: 'State or Province:' }).fill(contactData.state);
-        await this.page.getByRole('textbox', { name: 'Postal Code:' }).fill(contactData.postal);
+        await this.page.getByRole('textbox', { name: 'State or Province:' }).fill(contactData.stateProvince);
+        await this.page.getByRole('textbox', { name: 'Postal Code:' }).fill(contactData.postalCode);
         await this.page.getByRole('textbox', { name: 'Country:' }).fill(contactData.country);
         await this.page.locator(this.Save).click();
         await expect(this.page.getByRole('heading', { name: 'Contact Details' })).toBeVisible();
@@ -87,12 +94,13 @@ exports.ContactPage = class ContactPage {
         await expect(this.page.locator(this.savedLastName)).toHaveText(lastName);
     }
 
-    async contactDelete() {
-        await this.page.waitForTimeout(2000); // Wait for 2 seconds before clicking the delete button
+    async deleteContact() {
+        await expect(this.page.locator(this.savedFirstName)).not.toBeEmpty();
         this.page.once('dialog', async dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
-            await dialog.accept(); // use dialog.dismiss() to cancel the dialog
+            await dialog.accept();
         });
-        await this.page.locator(this.deleteContact).click();
+        await this.page.locator(this.delContact).click();
+        await expect(this.page.getByRole('heading', { name: 'Contact List' })).toBeVisible();
     }
 }

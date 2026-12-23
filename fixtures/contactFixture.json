@@ -1,17 +1,17 @@
 {
-    "contact": {
-        "firstName": "Utsav",
-        "lastName": "Karkheti",
-        "dateOfBirth": "2003-01-01",
-        "email": "utsav.thapa@example.com",
-        "phone": "9876512345",
+    "contactDetails": {
+        "firstName": "Namrata",
+        "lastName": "Godar",
+        "dob": "2004-01-01",
+        "email": "namrata@gmail.com",
+        "phone": "9876543210",
         "address": "Kathmandu",
         "city": "Kathmandu",
         "state": "Bagmati",
-        "postal": "12345",
+        "postal": "44600",
         "country": "Nepal"
     },
-    "contactEdit": {
-        "firstName": "Nabina"
+    "editContact": {
+        "lastName": "Shrestha"
     }
 }
