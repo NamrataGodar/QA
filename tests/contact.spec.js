@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pageObject/Login.po.js';
+import { LoginPage } from '../pageObject/login.po.js';
 import { ContactPage } from '../pageObject/contact.po.js';
 const contactTestData = require('../fixtures/contactFixture.json');
 const { createEntity, deleteEntity } = require('../utils/helper.spec.js');
